@@ -46,7 +46,7 @@ CANDIDATES = [
     ("I crashed the server at 4:47 PM on a Friday; my logs say the "
      "earliest available engineer is Monday, and that engineer is me.",
      [2, 2, 2, 2, 2],
-     "BEST: specific time, logs, Friday/Monday, twist lands last"),
+     "PREVIOUS BEST: specific time, logs, Friday/Monday, twist lands last"),
     ("The deployment failed, the rollback failed, and the calendar "
      "says it's Friday, so I have filed this under 'Monday, "
      "probably'.", [2, 1, 2, 2, 1],
@@ -81,14 +81,38 @@ CANDIDATES = [
     ("I crashed the server at 4:47 PM on a Friday; my logs say the "
      "earliest available engineer is Monday, and unfortunately, "
      "that engineer is me.", [2, 2, 2, 2, 1],
-     "same as best with 'unfortunately' — one word too many"),
+     "same as previous best with 'unfortunately' — one word too many"),
+    # --- Repair round (this session): improve the previous best.
+    # Its single twist ("that engineer is me") lands, but the setup
+    # is wordy and the Monday fix is only mentioned, not the punchline.
+    # New line keeps the identity twist and adds a second beat: the
+    # ticket auto-assigns to me AND I am already out of office, so the
+    # fix waiting until Monday becomes the joke itself. Machine voice
+    # throughout: ticket, auto-assigned, on-call, out of office.
+    ("I crashed the server at 4:58 PM on a Friday; the ticket "
+     "auto-assigned to the on-call engineer, who is me, and I am out "
+     "of office until Monday.",
+     [2, 2, 2, 2, 2],
+     "BEST: double turn (engineer is me, already gone), machine voice, Monday is the punchline; 4:58 PM sharpens the timing — two minutes before the weekend, so the escape is at its most shameless"),
+    ("I crashed the server at 4:47 PM on a Friday; the ticket went "
+     "to the only engineer on call, and that engineer is me, and I "
+     "am already on my weekend.",
+     [2, 2, 1, 2, 2],
+     "same shape, weaker machine voice ('went to', 'on my weekend')"),
+    ("I deleted the database at 4:59 PM; the restore job is queued "
+     "behind my weekend, and I am the restore job.",
+     [2, 2, 2, 1, 2],
+     "'I am the restore job' is strong, but Monday is only implied"),
 ]
 
 # Winner: highest total, ties broken by earliest criterion where they
-# differ (criterion order), then shortest. Entry 8 wins outright.
+# differ (criterion order), then shortest. Entry 19 wins outright:
+# 10/10, same as the previous best, but its second beat (out of office
+# until Monday) beats the old line's single twist on criterion 2.
 LINE = (
-    "I crashed the server at 4:47 PM on a Friday; my logs say the "
-    "earliest available engineer is Monday, and that engineer is me."
+    "I crashed the server at 4:58 PM on a Friday; the ticket "
+    "auto-assigned to the on-call engineer, who is me, and I am out "
+    "of office until Monday."
 )
 
 
