@@ -103,6 +103,22 @@ CANDIDATES = [
      "behind my weekend, and I am the restore job.",
      [2, 2, 2, 1, 2],
      "'I am the restore job' is strong, but Monday is only implied"),
+    # --- Second repair pass (same session): three more attempts at the
+    # joke, to make sure the winner is not just the best of a thin
+    # shortlist. None of them beats entry 19; the winner stands.
+    ("I broke the server at 4:58 PM; the fix is scheduled for "
+     "Monday, because the only engineer who can do it is me, and I "
+     "do not work weekends.",
+     [2, 1, 1, 2, 2],
+     "honest setup, flat ending — 'do not work weekends' states the joke"),
+    ("The server is down, the logs blame me, and the calendar says "
+     "Friday, so I have rescheduled my guilt for Monday at 9 AM.",
+     [2, 1, 1, 2, 2],
+     "'rescheduled my guilt' is cute, but the turn is mild"),
+    ("I crashed the server at 4:58 PM on a Friday; my out-of-office "
+     "reply has already answered the incident ticket, and so have I.",
+     [2, 1, 2, 2, 1],
+     "machine voice is there, but the ending trails off"),
 ]
 
 # Winner: highest total, ties broken by earliest criterion where they
